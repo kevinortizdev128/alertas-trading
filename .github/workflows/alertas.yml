@@ -1,0 +1,25 @@
+name: Alertas de trading
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 00:30 UTC = 6:30 p.m. Costa Rica, todos los dias
+  workflow_dispatch:         # permite correrlo a mano desde la pestana Actions
+    inputs:
+      prueba:
+        description: "Enviar mensaje de prueba con el estado actual"
+        type: boolean
+        default: true
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python alertas.py ${{ inputs.prueba && '--prueba' || '' }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

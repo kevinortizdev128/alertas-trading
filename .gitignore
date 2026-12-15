@@ -1,0 +1,6 @@
+config_telegram.json
+estado_alertas.json
+alertas_log.txt
+.venv/
+__pycache__/
+*.csv
